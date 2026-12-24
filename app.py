@@ -42,54 +42,55 @@ if "last_error" not in st.session_state:
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
-:root{--ink:#10243e;--muted:#5d6b7e;--line:#dde3ea;--bg:#f5f7f9;--accent:#0f766e;--soft:#e8f4f2;}
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap');
+:root{--ink:#101828;--muted:#667085;--line:#e6e8ef;--bg:#f6f7fb;--accent:#2f4bff;--soft:#eef0ff;}
 .stApp{background:var(--bg);color:var(--ink);}
-.stApp :is(h1,h2,h3,h4,p,li,label,button,input,textarea,table,div){font-family:'IBM Plex Sans',sans-serif;}
+.stApp :is(h1,h2,h3,h4,p,li,label,button,input,textarea,table,div){font-family:'Schibsted Grotesk',sans-serif;}
 #MainMenu,footer,[data-testid="stDecoration"]{visibility:hidden;}
 header[data-testid="stHeader"]{background:transparent;}
-.block-container{max-width:1240px;padding-top:3.2rem;}
-[data-testid="stSidebar"]{background:#0e2038;}
-[data-testid="stSidebar"] .stButton>button{justify-content:flex-start;background:transparent;border:0;color:#c3cfdd;}
-[data-testid="stSidebar"] .stButton>button:hover{background:#19314f;color:#fff;}
-[data-testid="stSidebar"] .stButton>button[kind="primary"]{background:var(--accent);color:#fff;}
-[data-testid="stSidebar"] hr{border-color:#24405f;}
-.cfo-brand{font-size:22px;font-weight:700;color:#fff;}
-.cfo-subtitle{font-size:12px;color:#93a5ba;margin-bottom:20px;}
-.stButton>button,.stDownloadButton>button{border-radius:8px;font-weight:600;min-height:40px;}
+.block-container{max-width:1160px;padding-top:3rem;}
+[data-testid="stSidebar"]{background:#fff;border-right:1px solid var(--line);}
+[data-testid="stSidebar"] .stButton>button{justify-content:flex-start;background:transparent;border:0;color:var(--muted);padding-left:12px;}
+[data-testid="stSidebar"] .stButton>button>div{justify-content:flex-start;}
+[data-testid="stSidebar"] .stButton>button:hover{background:var(--bg);color:var(--ink);}
+[data-testid="stSidebar"] .stButton>button[kind="primary"]{background:var(--soft);color:var(--accent);}
+.cfo-brand{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--ink);}
+.cfo-subtitle{font-size:12px;color:var(--muted);margin-bottom:22px;}
+.stButton>button,.stDownloadButton>button{border-radius:10px;font-weight:600;min-height:42px;}
 .stMain .stButton>button[kind="primary"]{background:var(--accent);border-color:var(--accent);color:#fff;}
 .stMain .stButton>button[kind="secondary"]{background:#fff;border:1px solid var(--line);color:var(--ink);}
 .stMain .stButton>button[kind="secondary"]:hover{border-color:var(--accent);color:var(--accent);}
-[data-testid="stVerticalBlockBorderWrapper"]{background:#fff;border-radius:10px;}
-.stTextArea textarea{background:#fff;border:1px solid var(--line);color:var(--ink);}
-.page-title{font-size:30px;font-weight:700;letter-spacing:-.4px;}
-.page-description{color:var(--muted);font-size:14px;margin:2px 0 18px;}
-.section-title{font-size:18px;font-weight:600;margin:22px 0 2px;}
+.stButton>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+[data-testid="stVerticalBlockBorderWrapper"]{background:#fff;border-radius:16px;border-color:var(--line);}
+.stTextArea textarea{background:var(--bg);color:var(--ink);font-size:15px;}
+.page-title{font-size:38px;font-weight:800;letter-spacing:-1.2px;line-height:1.15;}
+.page-description{color:var(--muted);font-size:15px;margin:4px 0 22px;}
+.section-title{font-size:18px;font-weight:700;margin:26px 0 2px;}
 .section-description{color:var(--muted);font-size:13px;margin-bottom:10px;}
-.action-title{font-size:15px;font-weight:600;}
-.action-text{color:var(--muted);font-size:13px;min-height:40px;}
-.ledger{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 10px;}
-.cell{flex:1 1 180px;background:#fff;padding:16px 18px;}
-.kpi-label{color:var(--muted);font-size:12px;font-weight:500;}
-.kpi-value{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px;word-break:break-word;}
+.action-title{font-size:16px;font-weight:700;}
+.action-text{color:var(--muted);font-size:13px;line-height:1.5;height:42px;overflow:hidden;}
+.ledger{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 12px;}
+.cell{flex:1 1 180px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+.kpi-label{color:var(--muted);font-size:13px;}
+.kpi-value{font-size:30px;font-weight:700;letter-spacing:-.8px;font-variant-numeric:tabular-nums;word-break:break-word;}
 .kpi-sub{color:var(--muted);font-size:11px;}
-.finding,.insight-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:8px;font-size:14px;line-height:1.6;}
-.badge{display:inline-block;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;margin:0 6px 6px 0;background:#eef1f5;color:var(--muted);}
-.badge-green,.badge-purple{background:var(--soft);color:var(--accent);}
-.badge-orange{background:#fdf1de;color:#96590a;}
-.badge-blue{background:#e9f0fa;color:#24538f;}
-.card,.system-card,.workflow-card,.empty-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:10px;}
-.system-name,.workflow-name,.empty-title{font-weight:600;margin-bottom:5px;}
+.finding,.insight-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:8px;font-size:14px;line-height:1.7;}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;margin:0 6px 6px 0;background:#f2f4f7;color:var(--muted);}
+.badge-green{background:#e7f7ef;color:#067647;}
+.badge-purple,.badge-blue{background:var(--soft);color:var(--accent);}
+.badge-orange{background:#fff4e5;color:#93540a;}
+.card,.system-card,.workflow-card,.empty-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:10px;}
+.system-name,.workflow-name,.empty-title{font-weight:700;margin-bottom:5px;}
 .system-text{font-size:13px;color:var(--muted);min-height:40px;}
-.empty-card{text-align:center;color:var(--muted);border-style:dashed;padding:30px;}
-.context-question{font-size:13px;color:var(--muted);border-left:3px solid var(--accent);padding:4px 12px;margin:14px 0 10px;}
-.cfo-table-wrapper{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:420px;margin-bottom:12px;}
+.empty-card{text-align:center;color:var(--muted);border-style:dashed;background:transparent;padding:36px;}
+.context-question{font-size:14px;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px 16px;margin:16px 0 10px;}
+.cfo-table-wrapper{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:420px;margin-bottom:12px;}
 .cfo-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;}
-.cfo-table th{position:sticky;top:0;background:#eef2f6;text-align:left!important;padding:10px 14px;border:0;}
-.cfo-table td{padding:9px 14px;border:0;border-top:1px solid #edf0f4;white-space:nowrap;}
+.cfo-table th{position:sticky;top:0;background:#fafbfc;color:var(--muted);text-align:left!important;padding:11px 16px;border:0;}
+.cfo-table td{padding:10px 16px;border:0;border-top:1px solid var(--line);white-space:nowrap;}
 .stTabs [data-baseweb="tab"]{font-weight:600;padding:8px 14px;}
 .stTabs [aria-selected="true"]{color:var(--accent);}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding-top:24px;}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding-top:28px;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -1287,8 +1288,8 @@ def render_forecast(result):
 
         chart = (
             alt.Chart(historical_df)
-            .mark_area(color="#0f766e", opacity=0.18,
-                       line={"color": "#0f766e"}, point={"color": "#0f766e"})
+            .mark_area(color="#2f4bff", opacity=0.18,
+                       line={"color": "#2f4bff"}, point={"color": "#2f4bff"})
             .encode(
                 x=alt.X("Date:T", title=None),
                 y=alt.Y("Transactions:Q", title="Transactions per day"),
@@ -1595,8 +1596,9 @@ with st.sidebar:
     st.markdown('<div class="cfo-brand">AI CFO</div>'
                 '<div class="cfo-subtitle">Financial management system</div>',
                 unsafe_allow_html=True)
-    for view in ["Overview", "Analytics", "Risk", "Forecast", "Reports", "System"]:
-        st.button(view, key=f"nav_{view}", use_container_width=True,
+    for view, icon in [("Overview", "dashboard"), ("Analytics", "bar_chart"), ("Risk", "shield"),
+                       ("Forecast", "trending_up"), ("Reports", "description"), ("System", "settings")]:
+        st.button(view, key=f"nav_{view}", use_container_width=True, icon=f":material/{icon}:",
                   type="primary" if st.session_state.active_view == view else "secondary",
                   on_click=go_to, args=(view,))
     st.markdown("---")
@@ -1630,6 +1632,17 @@ if (
          "Generate a complete executive financial report covering financial performance, "
          "transaction risk, forecast, key insights, management recommendations, and report validation."),
     ]
+    with st.container(border=True):
+        question = st.text_area(
+            "What do you want to know?",
+            key="analysis_question",
+            placeholder="Example: Which risk signals should management look at first?",
+            height=100,
+        )
+        analyze_clicked = st.button("Run analysis", key="run_analysis", type="primary")
+
+    st.markdown('<div class="section-title">Or start with a ready analysis</div>',
+                unsafe_allow_html=True)
     for column, (title, text, label, key, prompt) in zip(st.columns(4), actions):
         with column, st.container(border=True):
             st.markdown(f'<div class="action-title">{title}</div>'
@@ -1637,14 +1650,6 @@ if (
             if st.button(label, key=key, use_container_width=True,
                          type="primary" if key == "quick_report" else "secondary"):
                 quick_question = prompt
-
-    question = render_question_box()
-
-    analyze_clicked = st.button(
-        "Run analysis",
-        key="run_analysis",
-        type="primary",
-    )
 
     selected_question = quick_question
 
@@ -1692,13 +1697,13 @@ if (
         st.session_state.analysis_result
     )
 
-    if result is None:
+    if result is None and not selected_question:
         render_empty(
             "Start with an area above",
             "Choose Performance, Risk, Forecast, or Report to begin.",
         )
 
-    else:
+    elif result is not None:
         render_analysis_context(
             result
         )
