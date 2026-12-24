@@ -15,7 +15,7 @@ st.set_page_config(
     page_title="AI CFO | Financial Management System",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 
@@ -91,6 +91,23 @@ header[data-testid="stHeader"]{background:transparent;}
 .stTabs [data-baseweb="tab"]{font-weight:600;padding:8px 14px;}
 .stTabs [aria-selected="true"]{color:var(--accent);}
 .footer{text-align:center;color:var(--muted);font-size:11px;padding-top:28px;}
+[data-testid="stTextArea"] [data-baseweb="textarea"]{border:1px solid var(--line);border-radius:12px;background:var(--bg);}
+[data-testid="stTextArea"] [data-baseweb="textarea"]:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft);}
+[data-testid="stTextArea"] [data-baseweb="base-input"],.stTextArea textarea{border:0;background:transparent;}
+.stButton>button{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s;}
+.stMain .stButton>button:hover{box-shadow:0 4px 12px rgba(16,24,40,.08);}
+.stMain .stButton>button[kind="primary"]:hover{background:#2339d6;color:#fff;}
+@media (max-width:1100px) and (min-width:641px){
+ [data-testid="stHorizontalBlock"]{flex-wrap:wrap;}
+ [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]{flex:1 1 calc(50% - 1rem);min-width:calc(50% - 1rem);}
+}
+@media (max-width:640px){
+ .page-title{font-size:28px;}
+ .kpi-value{font-size:24px;}
+ .cell{flex-basis:140px;padding:14px;}
+ .action-text{height:auto;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -607,6 +624,10 @@ def render_kpis(items):
     st.markdown(f'<div class="ledger">{cells}</div>', unsafe_allow_html=True)
 
 
+def go_to(view):
+    st.session_state.active_view = view
+
+
 def render_empty(title, message):
     st.markdown(
         '<div class="empty-card">'
@@ -615,6 +636,9 @@ def render_empty(title, message):
         '</div>',
         unsafe_allow_html=True,
     )
+    if st.session_state.active_view != "Overview":
+        st.button("Go to Overview", key="empty_go", type="primary",
+                  on_click=go_to, args=("Overview",))
 
 
 def render_dataframe(dataframe):
@@ -1431,12 +1455,7 @@ def render_validation(result):
         "valid"
     )
 
-    if valid is True:
-        st.success(
-            "Report validation passed."
-        )
-
-    elif valid is False:
+    if valid is False:
         st.warning(
             "Report validation returned warnings or errors."
         )
@@ -1588,10 +1607,6 @@ def reset_analysis():
 # SIDEBAR
 # ============================================================
 
-def go_to(view):
-    st.session_state.active_view = view
-
-
 with st.sidebar:
     st.markdown('<div class="cfo-brand">AI CFO</div>'
                 '<div class="cfo-subtitle">Financial management system</div>',
@@ -1699,8 +1714,8 @@ if (
 
     if result is None and not selected_question:
         render_empty(
-            "Start with an area above",
-            "Choose Performance, Risk, Forecast, or Report to begin.",
+            "No results yet",
+            "Your analysis will appear here.",
         )
 
     elif result is not None:
@@ -2185,22 +2200,6 @@ elif (
         "not every agent runs for every analysis."
     )
 
-    render_section(
-        "Available Agents"
-    )
-
-    st.markdown(
-        '<div class="card">'
-        '<span class="badge badge-green">SQL</span>'
-        '<span class="badge badge-orange">RISK</span>'
-        '<span class="badge badge-purple">FORECAST</span>'
-        '<span class="badge badge-blue">INSIGHT</span>'
-        '<span class="badge badge-green">REPORT</span>'
-        '<span class="badge badge-orange">VALIDATOR</span>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-
 
 # ============================================================
 # FOOTER
@@ -2208,7 +2207,7 @@ elif (
 
 st.markdown(
     '<div class="footer">'
-    'AI CFO · Financial Management System · Internal Build v1.0'
+    'AI CFO · Financial Management System'
     '</div>',
     unsafe_allow_html=True,
 )
