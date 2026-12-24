@@ -43,7 +43,7 @@ if "last_error" not in st.session_state:
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap');
-:root{--ink:#101828;--muted:#667085;--line:#e6e8ef;--bg:#f6f7fb;--accent:#2f4bff;--soft:#eef0ff;}
+:root{--ink:#101828;--muted:#667085;--line:#e6e8ef;--bg:#f7f6fc;--accent:#6d4aff;--soft:#f0ecff;}
 .stApp{background:var(--bg);color:var(--ink);}
 .stApp :is(h1,h2,h3,h4,p,li,label,button,input,textarea,table,div){font-family:'Schibsted Grotesk',sans-serif;}
 #MainMenu,footer,[data-testid="stDecoration"]{visibility:hidden;}
@@ -96,7 +96,7 @@ header[data-testid="stHeader"]{background:transparent;}
 [data-testid="stTextArea"] [data-baseweb="base-input"],.stTextArea textarea{border:0;background:transparent;}
 .stButton>button{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s;}
 .stMain .stButton>button:hover{box-shadow:0 4px 12px rgba(16,24,40,.08);}
-.stMain .stButton>button[kind="primary"]:hover{background:#2339d6;color:#fff;}
+.stMain .stButton>button[kind="primary"]:hover{background:#5635e0;color:#fff;}
 @media (max-width:1100px) and (min-width:641px){
  [data-testid="stHorizontalBlock"]{flex-wrap:wrap;}
  [data-testid="stHorizontalBlock"]>[data-testid="stColumn"]{flex:1 1 calc(50% - 1rem);min-width:calc(50% - 1rem);}
@@ -108,6 +108,23 @@ header[data-testid="stHeader"]{background:transparent;}
  .action-text{height:auto;}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+[data-testid="stSidebar"]{background:#17143a;border:0;}
+[data-testid="stSidebar"] .cfo-brand{color:#fff;}
+[data-testid="stSidebar"] .cfo-subtitle{color:#a9a5d0;}
+[data-testid="stSidebar"] .stButton>button{color:#c9c6e8;}
+[data-testid="stSidebar"] .stButton>button:hover{background:#27235a;color:#fff;}
+[data-testid="stSidebar"] .stButton>button[kind="primary"]{background:#6d4aff;color:#fff;}
+[data-testid="stSidebar"] hr{border-color:#322e66;}
+[data-testid="stSidebar"] [data-testid="stIconMaterial"]{color:inherit;}
+.action-title::before{content:"";display:block;width:34px;height:5px;border-radius:9px;background:var(--tone,#6d4aff);margin-bottom:12px;}
+[data-testid="stColumn"]:nth-of-type(1){--tone:#0ea5a4;}
+[data-testid="stColumn"]:nth-of-type(2){--tone:#f9635c;}
+[data-testid="stColumn"]:nth-of-type(3){--tone:#f59e0b;}
+[data-testid="stColumn"]:nth-of-type(4){--tone:#6d4aff;}
+.cell{border-top:3px solid #6d4aff;}
+.cell:nth-child(4n+2){border-top-color:#0ea5a4;}
+.cell:nth-child(4n+3){border-top-color:#f59e0b;}
+.cell:nth-child(4n+4){border-top-color:#f9635c;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -1312,8 +1329,8 @@ def render_forecast(result):
 
         chart = (
             alt.Chart(historical_df)
-            .mark_area(color="#2f4bff", opacity=0.18,
-                       line={"color": "#2f4bff"}, point={"color": "#2f4bff"})
+            .mark_area(color="#6d4aff", opacity=0.18,
+                       line={"color": "#6d4aff"}, point={"color": "#6d4aff"})
             .encode(
                 x=alt.X("Date:T", title=None),
                 y=alt.Y("Transactions:Q", title="Transactions per day"),
